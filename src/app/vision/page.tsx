@@ -114,7 +114,7 @@ export default function VisionPage() {
 
         {/* Award Section */}
         <ScrollReveal>
-          <section className="rounded-[2rem] bg-pine-aura p-7 sm:p-11 lg:p-14 text-white shadow-[var(--shadow-lift)]">
+          <section className="rounded-[2rem] bg-pine-grain p-7 sm:p-11 lg:p-14 text-white shadow-[var(--shadow-lift)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/40 px-4 py-1.5 text-xs font-bold text-amber-200">
@@ -131,8 +131,10 @@ export default function VisionPage() {
                 </p>
               </div>
               <div className="lg:col-span-5 max-w-xs mx-auto w-full">
-                <div className="rounded-3xl bg-amber-300/10 p-2 ring-1 ring-amber-300/30">
-                  <CertificateModal />
+                <div className="gold-shimmer-ring rounded-[1.65rem] p-[2.5px] shadow-2xl">
+                  <div className="rounded-[1.5rem] bg-[#10291f] p-2">
+                    <CertificateModal />
+                  </div>
                 </div>
               </div>
             </div>

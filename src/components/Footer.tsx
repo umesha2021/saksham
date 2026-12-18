@@ -5,7 +5,7 @@ import { ORGANIZATION, PROGRAMS } from "@/data/saksham";
 
 export function Footer() {
   return (
-    <footer className="relative bg-pine-aura text-slate-100 overflow-hidden">
+    <footer className="relative bg-pine-grain text-slate-100 overflow-hidden">
       {/* Subtle top tri-color accent */}
       <div className="grid grid-cols-3 h-1" aria-hidden="true">
         <div className="bg-gradient-to-r from-[#d95d16] to-[#f08c2e]" />

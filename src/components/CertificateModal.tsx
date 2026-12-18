@@ -31,8 +31,13 @@ export function CertificateModal() {
             alt="Government of Karnataka State Award Certificate conferred on SAKSHAM Karnataka on World Disabled Day, December 3, 2022"
             fill
             sizes="(max-width: 768px) 100vw, 420px"
-            className="object-contain"
+            className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
+          <div className="absolute inset-0 flex items-center justify-center bg-[#0b241b]/0 group-hover:bg-[#0b241b]/35 transition-colors duration-300">
+            <span className="rounded-full bg-white/95 px-4 py-1.5 text-xs font-extrabold text-[#0b241b] shadow-lg opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              Click to Enlarge
+            </span>
+          </div>
         </div>
         <div className="mt-2 flex items-center justify-between px-2 py-1 text-xs font-bold text-slate-800">
           <span className="inline-flex items-center gap-1.5">
@@ -54,7 +59,7 @@ export function CertificateModal() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl"
+            className="animate-modal-in relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-3xl bg-white p-4 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-200">

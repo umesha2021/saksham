@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatedStat } from "@/components/AnimatedStat";
 import { CertificateModal } from "@/components/CertificateModal";
 import {
   ArrowRightIcon,
@@ -8,6 +9,7 @@ import {
   EyeIcon,
   HeartHandIcon,
 } from "@/components/Icons";
+import { ImpactGallery } from "@/components/ImpactGallery";
 import { ProgramsExplorer } from "@/components/ProgramsExplorer";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import {
@@ -54,6 +56,30 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 bg-dot-subtle opacity-60 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,black,transparent)]"
           aria-hidden="true"
         />
+
+        {/* Delicate heritage mandala watermark */}
+        <svg
+          className="pointer-events-none absolute -right-40 -top-28 h-[560px] w-[560px] text-[#d95d16]/[0.06] animate-slow-spin"
+          viewBox="0 0 200 200"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 4" />
+          <circle cx="100" cy="100" r="76" stroke="currentColor" strokeWidth="0.6" />
+          <circle cx="100" cy="100" r="56" stroke="currentColor" strokeWidth="0.6" />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <ellipse
+              key={i}
+              cx="100"
+              cy="34"
+              rx="10"
+              ry="24"
+              stroke="currentColor"
+              strokeWidth="0.7"
+              transform={`rotate(${i * 30} 100 100)`}
+            />
+          ))}
+        </svg>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-18 sm:pb-24 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
@@ -204,17 +230,17 @@ export default function HomePage() {
       {/* IMPACT STATS BANNER */}
       <section
         aria-label="Impact highlights"
-        className="relative bg-pine-aura text-white border-b border-emerald-950"
+        className="relative bg-pine-grain text-white border-b border-emerald-950"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {IMPACT_STATS.map((stat, idx) => (
               <ScrollReveal key={stat.label} delayMs={idx * 70}>
-                <div className="h-full rounded-2xl bg-white/[0.06] border border-white/12 p-5 sm:p-6 backdrop-blur-sm hover:bg-white/[0.09] hover:border-amber-300/35 transition-all">
-                  <p className="font-display text-3xl sm:text-4xl font-bold text-amber-300 tabular-nums leading-none">
-                    {stat.value}
+                <div className="h-full rounded-2xl bg-white/[0.06] border border-white/12 p-5 sm:p-6 backdrop-blur-sm hover:bg-white/[0.1] hover:border-amber-300/40 transition-all">
+                  <p className="font-display text-3xl sm:text-5xl font-semibold text-amber-300 tabular-nums leading-none">
+                    <AnimatedStat value={stat.value} />
                   </p>
-                  <p className="mt-2.5 text-sm font-bold text-white">{stat.label}</p>
+                  <p className="mt-3 text-sm font-bold text-white">{stat.label}</p>
                   <p className="mt-1.5 text-xs text-emerald-100/75 leading-relaxed">
                     {stat.detail}
                   </p>
@@ -222,6 +248,39 @@ export default function HomePage() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* MOMENTS OF TRANSFORMATION GALLERY */}
+      <section className="relative border-b border-[var(--border-subtle)] bg-gradient-to-b from-[#fcfaf6] to-[#f4efe6]/60">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-10">
+          <ScrollReveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#d95d16]">
+                  From the Field
+                </p>
+                <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-950 leading-tight">
+                  Moments of{" "}
+                  <span className="font-display italic font-semibold text-[#0b6e41]">
+                    Transformation
+                  </span>
+                </h2>
+                <p className="mt-2.5 text-base text-slate-600 leading-relaxed">
+                  Real photographs from SAKSHAM Karnataka&apos;s scholarships,
+                  eye camps, para-sports tournaments, cultural stages, and youth
+                  awareness drives. Click any photo to explore.
+                </p>
+              </div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 shrink-0">
+                8 Featured Highlights · Lightbox View
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delayMs={80}>
+            <ImpactGallery />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -358,11 +417,31 @@ export default function HomePage() {
       {/* BEST NGO OF 2022 AWARD SPOTLIGHT */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
         <ScrollReveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-pine-aura p-7 sm:p-11 lg:p-14 text-white shadow-[var(--shadow-lift)]">
+          <div className="relative overflow-hidden rounded-[2rem] bg-pine-grain p-7 sm:p-11 lg:p-14 text-white shadow-[var(--shadow-lift)]">
             <div
               className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-amber-400/15 blur-3xl animate-subtle-glow"
               aria-hidden="true"
             />
+            <svg
+              className="pointer-events-none absolute -left-24 -bottom-24 h-80 w-80 text-amber-300/[0.06] animate-slow-spin"
+              viewBox="0 0 200 200"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 4" />
+              {Array.from({ length: 12 }).map((_, i) => (
+                <ellipse
+                  key={i}
+                  cx="100"
+                  cy="38"
+                  rx="8"
+                  ry="22"
+                  stroke="currentColor"
+                  strokeWidth="0.8"
+                  transform={`rotate(${i * 30} 100 100)`}
+                />
+              ))}
+            </svg>
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/40 px-4 py-1.5 text-xs font-bold text-amber-200">
@@ -415,8 +494,10 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-5 max-w-sm mx-auto w-full">
-                <div className="rounded-3xl bg-amber-300/10 p-2 ring-1 ring-amber-300/30">
-                  <CertificateModal />
+                <div className="gold-shimmer-ring rounded-[1.65rem] p-[2.5px] shadow-2xl">
+                  <div className="rounded-[1.5rem] bg-[#10291f] p-2">
+                    <CertificateModal />
+                  </div>
                 </div>
               </div>
             </div>

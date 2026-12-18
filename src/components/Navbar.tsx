@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AccessibilityControls } from "@/components/AccessibilityControls";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { ORGANIZATION } from "@/data/saksham";
 
 const NAV_LINKS = [
@@ -156,6 +157,7 @@ export function Navbar() {
           </div>
         )}
       </div>
+      <ScrollProgress />
     </header>
   );
 }

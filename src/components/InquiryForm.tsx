@@ -136,10 +136,14 @@ export function InquiryForm({
   if (receipt) {
     return (
       <div
-        className="rounded-2xl border border-[#b7e4c7] bg-[#e8f6ee] p-6 sm:p-8 space-y-4"
+        className="relative overflow-hidden rounded-3xl border border-[#b7e4c7] bg-gradient-to-br from-[#e7f6ee] via-white to-[#fff8f0] p-6 sm:p-8 space-y-5 shadow-[var(--shadow-soft)] animate-modal-in"
         role="status"
         aria-live="polite"
       >
+        <div
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d95d16] via-[#f5b73b] to-[#0b6e41]"
+          aria-hidden="true"
+        />
         <div className="flex items-center gap-3 text-[#0b6e41]">
           <CheckCircleIcon className="w-7 h-7 shrink-0" />
           <div>
@@ -216,16 +220,21 @@ export function InquiryForm({
                 type="button"
                 onClick={() => setInquiryType(option.id)}
                 aria-pressed={active}
-                className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                className={`relative rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer ${
                   active
-                    ? "border-[#0b6e41] bg-[#e8f6ee] ring-2 ring-[#0b6e41]/25"
-                    : "border-[var(--border-subtle)] bg-white hover:border-slate-400"
+                    ? "border-[#0b6e41] bg-[#e7f6ee]/80 ring-2 ring-[#0b6e41]/20 shadow-sm"
+                    : "border-[var(--border-subtle)] bg-white hover:border-[#0b6e41]/50 hover:shadow-xs"
                 }`}
               >
-                <span className="block text-sm font-bold text-slate-900">
-                  {option.label}
-                </span>
-                <span className="block mt-0.5 text-xs text-slate-600">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="block text-sm font-bold text-slate-950">
+                    {option.label}
+                  </span>
+                  {active && (
+                    <CheckCircleIcon className="w-4 h-4 text-[#0b6e41] shrink-0 mt-0.5" />
+                  )}
+                </div>
+                <span className="block mt-1 text-xs text-slate-600 leading-relaxed">
                   {option.description}
                 </span>
               </button>
@@ -364,7 +373,7 @@ export function InquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d95d16] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#b84c0e] disabled:opacity-60 transition-colors cursor-pointer"
+        className="btn-primary-saffron inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer"
       >
         <span>{submitting ? "Submitting Request..." : "Submit Inquiry to SAKSHAM"}</span>
         <ArrowRightIcon className="w-4 h-4" />
